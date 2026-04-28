@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm món ăn</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .error { color: red; font-weight: bold; margin-bottom: 10px; }
+    .success { color: green; font-weight: bold; margin-bottom: 10px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: inline-block; width: 100px; }
+  </style>
+</head>
+<body>
+
+<h2>Thêm món ăn</h2>
+
+<p class="error" th:if="${error != null}" th:text="${error}"></p>
+<p class="success" th:if="${success != null}" th:text="${success}"></p>
+
+<form th:action="@{/food/add}" method="post" enctype="multipart/form-data">
+
+  <div class="form-group">
+    <label>Tên món:</label>
+    <input type="text" name="name" th:value="${food?.name}" required>
+  </div>
+
+  <div class="form-group">
+    <label>Danh mục:</label>
+    <select name="category">
+      <option value="Khai vị" th:selected="${food?.category == 'Khai vị'}">Khai vị</option>
+      <option value="Món chính" th:selected="${food?.category == 'Món chính'}">Món chính</option>
+      <option value="Đồ uống" th:selected="${food?.category == 'Đồ uống'}">Đồ uống</option>
+      <option value="Tráng miệng" th:selected="${food?.category == 'Tráng miệng'}">Tráng miệng</option>
+      <option value="Topping" th:selected="${food?.category == 'Topping'}">Topping</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Giá:</label>
+    <input type="number" name="price" th:value="${food?.price}" min="0" step="1000" required>
+  </div>
+
+  <div class="form-group">
+    <label>Ảnh món ăn:</label>
+    <input type="file" name="image" accept="image/*" required>
+  </div>
+
+  <button type="submit">Thêm món</button>
+
+</form>
+
+</body>
+</html>
